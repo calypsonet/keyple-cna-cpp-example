@@ -27,6 +27,26 @@ conan remote add keyple ./keyple-cpp-conan-recipes --type=local-recipes-index
 conan remote add calypsonet ./calypsonet-cpp-conan-recipes --type=local-recipes-index
 ```
 
+### GitHub token
+
+The sources of `keyple-card-cna-storagecard-cpp-lib` are in a private repository. When Conan has to build that
+library and does not have its sources in cache (typically on the first build, or after a recipe update), it downloads
+them from GitHub using the token in the `CALYPSONET_GITHUB_TOKEN` environment variable, or `GITHUB_TOKEN` if the
+former is not set. The token must have read access to `calypsonet-member/keyple-card-cna-storagecard-cpp-lib`. Set it
+before running `conan build`:
+
+- Linux/macOS:
+  ```bash
+  export CALYPSONET_GITHUB_TOKEN="<your token>"
+  ```
+- Windows (PowerShell):
+  ```powershell
+  $env:CALYPSONET_GITHUB_TOKEN = "<your token>"
+  ```
+
+Without a token, the build fails with a `NotFoundException: Not found: https://github.com/calypsonet-member/...`
+error, because GitHub hides private repositories from unauthenticated requests.
+
 ### Local development
 
 Use `conan build` to configure/compile in-tree, in a regular `build/` folder you can inspect, rerun and debug
